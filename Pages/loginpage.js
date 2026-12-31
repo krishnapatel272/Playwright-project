@@ -9,7 +9,7 @@ class LoginPage{
   }
 
   async successfulLogin(username,password){
-    await this.page.goto("https://www.saucedemo.com/");
+    await this.page.goto("/");
     await this.username.fill(username);
     await this.password.fill(password);
     await this.button.click();
@@ -17,21 +17,21 @@ class LoginPage{
   }
 
  async unsuccesfulLogin(username,password){
-    await this.page.goto("https://www.saucedemo.com/");
+    await this.page.goto("/");
     await this.username.fill(username);
     await this.password.fill(password);
     await this.button.click();
   }
 
   async lockedAccount(username,password){
-    await this.page.goto("https://www.saucedemo.com/");
+    await this.page.goto("/");
     await this.username.fill(username);
     await this.password.fill(password);
     await this.button.click();
   }
 
   async slowLogin(username,password){
-    await this.page.goto("https://www.saucedemo.com/");
+    await this.page.goto("/");
     await this.username.fill(username);
     await this.password.fill(password);
     await this.button.click();

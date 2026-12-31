@@ -3,7 +3,7 @@ const testData = require("../testdata.json");
 
 test("Verify successful login", async function({loginPage, page}){
     await loginPage.successfulLogin(testData[0].username,testData[0].password);
-    await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html")
+    await expect(page).toHaveURL("/inventory.html")
 })
 
 

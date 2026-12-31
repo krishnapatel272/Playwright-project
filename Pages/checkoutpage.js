@@ -20,7 +20,6 @@ class Checkout {
     await this.postcode.fill('test');
     await this.continue.click();
     await this.finishButton.click();
-    //await expect(this.page.locator(this.checkoutComplete)).toBeVisible();
   }
 
   async blankDetails() {
@@ -28,7 +27,6 @@ class Checkout {
     await this.lastname.fill('');
     await this.postcode.fill('');
     await this.continue.click();
-   // await expect(this.page.locator(this.errorButton)).toBeVisible();
   }
 }
 

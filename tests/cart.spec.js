@@ -7,7 +7,7 @@ test("Proceed to checkout", async function({ loginPage, productPage, cartPage,pa
   await productPage.addToCart();
   await productPage.proceedToCart();
   await cartPage.proceedToCheckout();
-  await expect(page).toHaveURL("https://www.saucedemo.com/checkout-step-one.html");
+  await expect(page).toHaveURL("/checkout-step-one.html");
 
 })
 
@@ -16,7 +16,7 @@ test("Click Continue Shopping", async function({ loginPage, productPage, cartPag
   await productPage.addToCart();
   await productPage.proceedToCart();
   await cartPage.continueShopping();
-  await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
+  await expect(page).toHaveURL("/inventory.html");
 })
 
 test("Remove item from cart", async function({ loginPage, productPage, cartPage}){
