@@ -14,10 +14,15 @@ Test scenarios:
 <li>invalid login</li>
 <li>locked out user</li>
 <li>slow login</li>
+<li>logout from application</li>
+<li>navigating to about page</li>
+<li>viewing dynamic catalog option</li>
 <li>add item to cart</li>
 <li>filter an option</li>
 <li>remove item from cart</li>
 <li>successful checkout</li>
+<li>invalid checkout</li>
+<li>cancelling checkout</li>
 
 <br>
 

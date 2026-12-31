@@ -11,14 +11,18 @@ class Checkout {
     this.errorButton = ".error-button";
     this.finishButton = page.getByRole("button",{name:"Finish"});
     this.checkoutComplete = page.getByRole("heading",{name:"Thank you for your order!"})
+    this.cancel = page.getByRole("button",{name:"Cancel"});
   
   }
 
-  async successfulCheckout() {
+  async validDetails() {
     await this.firstname.fill('test');
     await this.lastname.fill('test');
     await this.postcode.fill('test');
     await this.continue.click();
+  }
+
+  async confirmCheckout(){
     await this.finishButton.click();
   }
 
@@ -27,6 +31,10 @@ class Checkout {
     await this.lastname.fill('');
     await this.postcode.fill('');
     await this.continue.click();
+  }
+
+  async cancelCheckout(){
+    await this.cancel.click();
   }
 }
 

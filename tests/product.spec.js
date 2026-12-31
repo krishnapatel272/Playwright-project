@@ -14,6 +14,7 @@ test("Remove item from cart", async function({loginPage, productPage}){
   await productPage.addToCart();
   await productPage.removeFromCart();
   await expect(productPage.addButton).toBeVisible();
+  await expect(productPage.cartBadge).not.toHaveText("1");
 }
 )
 
