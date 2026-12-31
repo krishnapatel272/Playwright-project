@@ -25,5 +25,12 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
 
+      - name: Check test files
+        run: |
+          pwd
+          ls -la
+          ls -la tests
+          npx playwright test --list
+
       - name: Run Tests
         run: npx playwright test
