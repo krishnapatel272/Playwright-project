@@ -1,31 +1,23 @@
-const {expect} = require("@playwright/test")
-
 class Cartpage{
 
   constructor(page){
-  this.page=page;
-  this.checkoutButton="#checkout";
-  this.continueShoppingButton="#continue-shopping";
-  this.qty=".cart_quantity";
-  this.removeButton="#remove-sauce-labs-backpack";
-  this.cartBadge=".shopping_cart_badge";
+  this.page = page;
+  this.checkoutButton = page.getByRole("button",{name:"Checkout"});
+  this.continueShoppingButton = page.getByRole("button",{name:"Continue Shopping"});
+  this.qty = ".cart_quantity";
+  this.removeButton = page.getByRole("button",{name:"Remove"});
   }
 
   async proceedToCheckout(){
-  await this.page.click(this.checkoutButton);
-  await expect(this.page).toHaveURL("https://www.saucedemo.com/checkout-step-one.html");
+    await this.checkoutButton.click();
   }
 
   async continueShopping(){
-    await this.page.click(this.continueShoppingButton);
-    await expect(this.page).toHaveURL("https://www.saucedemo.com/inventory.html");
-
+    await this.continueShoppingButton.click();
   }
   
   async removeItem(){
-    await this.page.click(this.removeButton);
-    await expect(this.page.locator(this.cartBadge)).toBeHidden();
-
+    await this.removeButton.click();
   }
   
 }

@@ -1,36 +1,28 @@
-const {expect} = require("@playwright/test");
-
 class Navigation{
 
   constructor(page){
-  this.page= page;
-  this.burgerMenu = "#react-burger-menu-btn";
-  this.logoutLink = "#logout_sidebar_link";
-  this.aboutLink = "#about_sidebar_link";
-  this.dynamicLink = "#dynamic_catalog_sidebar_link";
-  this.sliderLink = "#dynamic_catalog_slider_link";
-  this.heading = ".title";
+  this.page = page;
+  this.burgerMenu = page.getByRole("button",{name:"Open Menu"});
+  this.logoutLink = page.getByRole("button",{name:"Logout"});
+  this.aboutLink = page.getByRole("link",{name:"About"});
+  this.dynamicLink = page.getByRole("button",{name:"Dynamic Catalog"});
+  this.sliderLink = page.getByRole("button",{name:"Slider"});
   }
 
   async logout(){
-    await this.page.click(this.burgerMenu);
-    await this.page.click(this.logoutLink);
-    await expect(this.page).toHaveURL("https://www.saucedemo.com/");
-
+    await this.burgerMenu.click();
+    await this.logoutLink.click();
   }
 
   async about(){
-    await this.page.click(this.burgerMenu);
-    await this.page.click(this.aboutLink);
-    await expect(this.page).toHaveTitle("Sauce Labs: AI-Unified Release Assurance Platform");
-
+    await this.burgerMenu.click();
+    await this.aboutLink.click();
   }
 
   async dynamic(){
-    await this.page.click(this.burgerMenu);
-    await this.page.click(this.dynamicLink);
-    await this.page.click(this.sliderLink);
-    await expect (this.page.locator(this.heading)).toBeVisible();
+    await this.burgerMenu.click();
+    await this.dynamicLink.click();
+    await this.sliderLink.click();
   }
 }
   module.exports = Navigation;

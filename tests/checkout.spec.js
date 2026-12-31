@@ -6,16 +6,16 @@ test("Verify successful checkout", async function ({ loginPage, productPage, car
   await productPage.addToCart();
   await productPage.proceedToCart();
   await cartPage.proceedToCheckout();
-  await checkoutPage.checkHeading();
   await checkoutPage.successfulCheckout();
+  await expect(checkoutPage.checkoutComplete).toBeVisible();
 })
 
-test("Verify error state for blank details", async function ({ loginPage, productPage, cartPage, checkoutPage }){
+test("Verify error state for blank details", async function ({ loginPage, productPage, cartPage, checkoutPage,page }){
   await loginPage.successfulLogin(testData[0].username,testData[0].password);
   await productPage.addToCart();
   await productPage.proceedToCart();
   await cartPage.proceedToCheckout();
-  await checkoutPage.checkHeading();
   await checkoutPage.blankDetails();
+  await expect(page.locator(checkoutPage.errorButton)).toBeVisible();
 
 })

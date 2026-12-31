@@ -1,35 +1,28 @@
-const {expect} = require("@playwright/test")
-
 class Productpage{
 
   constructor(page){
-    this.page=page;
-    this.addButton="#add-to-cart-sauce-labs-backpack";
-    this.removeButton="#remove-sauce-labs-backpack";
-    this.cartBadge=".shopping_cart_badge";
-    this.filter=".product_sort_container";
+    this.page = page;
+    this.addButton = page.getByRole("button",{name:"Add to cart"}).first();
+    this.removeButton = page.getByRole("button",{name:"Remove"}).first();
+    this.cartBadge = page.getByRole("button",{name:/^Cart/});
+    this.filter = page.getByRole("combobox",{name:"Sort products"});
   }
 
  async addToCart(){
-  await this.page.click(this.addButton);
-  await expect(this.page.locator(this.removeButton)).toBeVisible();
-  await expect(this.page.locator(this.cartBadge)).toHaveText("1");
+  await this.addButton.click();
  }
 
  async removeFromCart(){
-  await this.page.click(this.removeButton);
-  await expect(this.page.locator(this.addButton)).toBeVisible();
+  await this.removeButton.click();
  }
 
  async proceedToCart(){
-  await this.page.click(this.cartBadge);
+  await this.cartBadge.click();
 
  }
 
  async filterOption(){
-  const filter =await this.page.locator(this.filter);
-  await filter.click();
-  await filter.selectOption({label:"Price (low to high)"});
+  await this.filter.selectOption({label:"Price (low to high)"});
    }
  }
  
